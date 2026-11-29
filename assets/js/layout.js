@@ -30,7 +30,9 @@
     arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>'
   };
 
-  var PAGES = { home: 'index.html', news: 'news.html', notices: 'notices.html', competition: 'schedule.html', results: 'results.html', visit: 'visit.html', media: 'media.html' };
+  var PAGES = { home: 'index.html', news: 'news.html', notices: 'notices.html', results: 'results.html', standings: 'standings.html', visit: 'visit.html', media: 'media.html' };
+  // 导航下拉：赛制、参赛名单、官方文件挂在「赛程成绩」下
+  var SUBMENU = { results: [['results', 'results.html'], ['format', 'competition.html#format'], ['entries', 'competition.html#entries'], ['docs', 'competition.html#docs']] };
 
   window.LAYOUT = {
     esc: esc,
@@ -59,8 +61,12 @@
     },
 
     header: function (active) {
-      var nav = ['home', 'news', 'notices', 'competition', 'results', 'visit', 'media'].map(function (k) {
-        return '<a class="nav-link' + (k === active ? ' is-active' : '') + '" href="' + P.href(PAGES[k]) + '">' + esc(U.nav[k]) + '</a>';
+      var nav = ['home', 'news', 'notices', 'results', 'standings', 'visit', 'media'].map(function (k) {
+        var link = '<a class="nav-link' + (k === active ? ' is-active' : '') + '" href="' + P.href(PAGES[k]) + '">' + esc(U.nav[k]) + (SUBMENU[k] ? '<span class="caret"></span>' : '') + '</a>';
+        if (!SUBMENU[k]) return link;
+        return '<div class="nav-item has-sub">' + link + '<div class="nav-sub">' + SUBMENU[k].map(function (it) {
+          return '<a href="' + P.href(it[1]) + '">' + esc(U.navSub[it[0]]) + '</a>';
+        }).join('') + '</div></div>';
       }).join('');
       var alert = '';
       if (st.alert && window.ALERTS[st.phase]) {
@@ -83,7 +89,7 @@
       return '<footer class="site-footer"><div class="wrap">' +
         '<div class="f-grid">' +
         '<div class="f-brand"><span class="logo">55</span><div><strong>' + esc(U.siteName) + '</strong><p>' + esc(U.siteSub) + '</p><p>' + esc(U.venue) + '</p></div></div>' +
-        col(U.footerCols.event, [[n.competition, h('schedule.html')], [n.results, h('results.html')], [U.docs, h('schedule.html#docs')], [n.notices, h('notices.html')]]) +
+        col(U.footerCols.event, [[n.results, h('results.html')], [n.standings, h('standings.html')], [U.navSub.format, h('competition.html#format')], [U.docs, h('competition.html#docs')]]) +
         col(U.footerCols.visit, [[U.tiles.ticket, h('visit.html#ticket')], [U.visit.transport, h('visit.html#transport')], [U.visit.security, h('visit.html#security')], [U.visit.faq, h('visit.html#faq')]]) +
         col(U.footerCols.more, [[n.news, h('news.html')], [n.media, h('media.html')], [f.about, '#'], [f.contact, '#']].concat(st.notes ? [[f.glossary, h('glossary.html')]] : [])) +
         '</div>' +

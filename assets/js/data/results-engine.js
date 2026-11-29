@@ -208,6 +208,22 @@
     return res;
   }
 
+  // 单个分组：出场名单 + 已出分数（进行中的分组按进度显示已完成的器械）
+  function subdivision(G, n) {
+    var q = qual(G), ss = q.subs[n - 1], apps = APPS[G];
+    var k = ss.st === 'done' ? apps.length : (ss.st === 'live' ? Math.floor(ss.frac * apps.length) : 0);
+    var units = UNITS[G].filter(function (u) { return u.sub === n; });
+    var rows = [];
+    units.forEach(function (u) {
+      u.members.forEach(function (g) {
+        var sc = {}, t = 0;
+        apps.slice(0, k).forEach(function (a) { if (QSCORE[g.id][a]) { sc[a] = QSCORE[g.id][a]; t += sc[a].total; } });
+        rows.push({ g: g, nf: g.nf, scores: sc, aaTotal: g.role === 'AA' && k === apps.length ? r3(t) : null });
+      });
+    });
+    return { G: G, n: n, st: ss.st, time: ss.time, appsDone: k, apps: apps, units: units, rows: rows };
+  }
+
   // ---------- 决赛 ----------
   var SESS = { 'TF-MAG': 'tf-mag', 'TF-WAG': 'tf-wag', 'AA-MAG': 'aa-mag', 'AA-WAG': 'aa-wag' };
   function sessionById(id) { return window.SCHEDULE.filter(function (s) { return s.id === id; })[0]; }
@@ -377,7 +393,7 @@
   }
 
   window.RESULTS = {
-    APPS: APPS, NOW: NOW, FIELD: FIELD, EVENTS: EVENTS, C1: C1,
+    APPS: APPS, NOW: NOW, FIELD: FIELD, UNITS: UNITS, EVENTS: EVENTS, C1: C1, subdivision: subdivision,
     gymnast: function (id) { return BY_ID[id]; },
     qual: qual, teamFinal: teamFinal, aaFinal: aaFinal, appFinal: appFinal, final: final,
     medals: medals, quota: quota, athlete: athlete
