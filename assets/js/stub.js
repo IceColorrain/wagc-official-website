@@ -3,8 +3,7 @@
   var P = window.PROTO, U = window.UI, L = window.LAYOUT;
   var page = document.body.dataset.page;
   var PLAN = {
-    notices: { nav: 'notices', img: 'hero-pre', items: ['单一公告列表：来源标签（World Gymnastics / 组委会）+ 类别筛选（竞赛、票务、交通、安检、场馆）', '重要程度、发布时间、生效时间', '公告与受影响页面双向链接（如赛程调整 → 赛程页"赛程已调整"）'] },
-    visit: { nav: 'visit', img: 'news-venue', items: ['购票指引（跳转官方购票 App，境外观众说明待确认）', '场馆与座区、交通与停车、安检与禁带物品', '无障碍服务、观赛礼仪（禁止闪光拍照等）、FAQ、城市指南'] }
+    notices: { nav: 'notices', img: 'hero-pre', items: ['单一公告列表：来源标签（World Gymnastics / 组委会）+ 类别筛选（竞赛、票务、交通、安检、场馆）', '重要程度、发布时间、生效时间', '公告与受影响页面双向链接（如赛程调整 → 赛程页"赛程已调整"）'] }
   };
   var p = PLAN[page];
   L.mount(p.nav, { title: U.nav[p.nav] });
