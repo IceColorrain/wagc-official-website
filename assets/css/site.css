@@ -744,3 +744,60 @@ tr.open .exp { color: var(--accent); }
   .nf-entry ul { padding-left: 14px; }
   .day-chip2 { flex-basis: 92px; }
 }
+
+/* ================= 公告 ================= */
+.alert-more { margin-left: auto; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.alert-more:hover { text-decoration: underline; }
+.nt { font-size: 12px; padding: 1px 6px; border-radius: 3px; margin-right: 8px; background: var(--bg-light); color: var(--muted); white-space: nowrap; }
+.nt-on { background: #e6f4ec; color: var(--official); }
+.pin-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.pin-card { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border-radius: var(--radius); background: #fff8e8; border: 1px solid #f1dfb0; text-decoration: none; }
+.pin-card.lvl-urgent { background: #fff0f2; border-color: #f4c3ca; }
+.pin-card.lvl-normal { background: var(--bg-light); border-color: var(--line); }
+.pin-card:hover h3 { color: var(--accent); }
+.pin-top { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.pin-top .ncat { margin-left: auto; }
+.pin-card h3 { font-size: 16px; line-height: 1.45; }
+.pin-card small { color: var(--muted); }
+.n-tools { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.n-tools .chips { margin-bottom: 0; }
+.chip small { opacity: .6; margin-left: 2px; }
+.n-count { margin: 14px 0 6px; }
+.notice-list-full li.is-more { display: none; }
+.notice-list-full.show-all li.is-more { display: grid; }
+.notice-list li.is-ended a { color: var(--muted); }
+.nd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+.nd-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.nd-tags .lv, .nd-tags .nt { margin-right: 0; }
+.nd-main h1 { font-size: 30px; line-height: 1.35; margin: 0 0 8px; }
+.nd-meta { font-size: 14px; margin-bottom: 22px; }
+.nd-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; margin: 0 0 22px; border-radius: 12px; overflow: hidden; background: var(--line); border: 1px solid var(--line); }
+.nd-facts div { background: #fff; padding: 14px 16px; }
+.nd-facts dt { font-size: 12px; color: var(--muted); }
+.nd-facts dd { margin: 2px 0 0; font-weight: 600; }
+.nd-body p { font-size: 16px; line-height: 1.8; margin: 0 0 14px; color: var(--ink-2); }
+.nd-h { font-size: 15px; margin: 26px 0 10px; }
+.nd-links { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.nd-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 4px; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; }
+.nd-link:hover { color: var(--accent); }
+.nd-aff span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 10px; vertical-align: 1px; }
+.nd-tr { margin-top: 24px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.nd-aside { position: sticky; top: calc(var(--head-h) + 24px); padding: 20px; border-radius: var(--radius); background: var(--bg-light); }
+.nd-aside h3 { font-size: 15px; margin-bottom: 8px; }
+.nd-aside a { display: flex; flex-direction: column; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 14px; }
+.nd-aside a:hover span { color: var(--accent); }
+.nd-aside time { font-size: 12px; color: var(--muted); }
+.nd-aside .nd-all { border-bottom: 0; color: var(--accent); font-weight: 600; padding-bottom: 0; }
+.ntc-tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: #fff1d6; color: var(--unofficial); text-decoration: none; white-space: nowrap; }
+.ntc-tag:hover { background: #ffe6b3; }
+.ntc-line { display: flex; align-items: center; gap: 10px; padding: 11px 14px; margin: 0 0 14px; border-radius: 10px; background: #fff8e8; text-decoration: none; font-size: 14px; }
+.ntc-line span { flex: 1; }
+.ntc-line b { color: var(--accent); }
+@media (max-width: 900px) {
+  .nd-grid { grid-template-columns: 1fr; gap: 28px; }
+  .nd-aside { position: static; }
+}
+@media (max-width: 760px) {
+  .nd-main h1 { font-size: 22px; }
+  .alert-more { margin-left: 0; }
+}

@@ -23,6 +23,15 @@
   function ticketBtn(status) { return st.phase !== 'post' && status === 'upcoming' ? btn(X.btn.ticket, P.href('visit.html#ticket')) : ''; }
   // 出场名单赛前一天随 Start Lists 发布；参赛名单 9 月初公布前不显示人数
   var START_LISTS = NOW >= '2027-09-28', ENTRIES = NOW >= '2027-09-01';
+  // 已发布公告中声明影响某场次 / 决赛的，赛程成绩页反向显示标签并链回公告
+  function noticesFor(match) {
+    return (window.NOTICES || []).filter(function (n) { return n.date <= TODAY && (n.affects || []).some(match); }).map(function (n) {
+      var a = n.affects.filter(match)[0];
+      return { n: n, a: a, html: '<a class="ntc-tag" href="' + P.href('notices.html#' + n.id) + '">' + esc(P.t(a.tag)) + ' →</a>' };
+    });
+  }
+  function sessionNotices(id) { return noticesFor(function (a) { return a.session === id; }); }
+  function finalNotices(G, ev) { return noticesFor(function (a) { return a.final === G + '-' + ev; }); }
   function subDots(list) { return '<span class="sub-dots">' + list.map(function (x) { return '<i class="sd sd-' + x.st + '"></i>'; }).join('') + '</span>'; }
 
   // ---------- 按日期 ----------
@@ -98,11 +107,13 @@
       }
     }
 
+    var ntc = sessionNotices(s.id).concat(s.round === 'teamFinal' || s.round === 'aaFinal' ? finalNotices(s.disc, sessFinalKey(s)) : [])
+      .map(function (x) { return x.html; }).join('');
     var gk = mix ? 'MIX' : s.disc;
     return '<article class="sc2 sc2-' + gk + (status === 'live' ? ' is-live' : '') + (status === null ? ' is-muted' : '') + '">' +
       '<div class="sc2-time"><b>' + time(s.date, s.start) + '</b><small>' + time(s.date, s.end) + '</small></div>' +
       '<div class="sc2-main"><div class="sc2-top">' + (mix ? gTag('MAG') + gTag('WAG') : gTag(s.disc)) + '<h3>' + esc(title) +
-      (s.medal ? ' <i class="gold-dot" title="' + esc(X.medalDay) + '"></i>' : '') + '</h3>' + (status ? pill(status) : '') + '</div>' +
+      (s.medal ? ' <i class="gold-dot" title="' + esc(X.medalDay) + '"></i>' : '') + '</h3>' + ntc + (status ? pill(status) : '') + '</div>' +
       (sum ? '<div class="sc2-sum">' + sum + '</div>' : '') + body + (acts ? '<div class="sc2-act">' + acts + '</div>' : '') + '</div></article>';
   }
 
@@ -127,6 +138,9 @@
       return '<a class="sub-chip sch-' + sx.st + (x[0] === n ? ' on' : '') + '" href="#session/' + id + '/' + x[0] + '"><b>' + esc(X.subN(x[0])) + '</b><small>' + time(s.date, x[1]) + '</small></a>';
     }).join('') + '</div>';
 
+    var subNtc = sessionNotices(id).filter(function (x) { return x.a.sub === n; }).map(function (x) {
+      return '<a class="ntc-line" href="' + P.href('notices.html#' + x.n.id) + '">' + L.icon('file', 'ico-sm') + '<span>' + esc(P.t(x.n.title)) + '</span><b>→</b></a>';
+    }).join('');
     var sd = R.subdivision(G, n), apps = sd.apps;
     var state = sd.st === 'live' ? '<div class="sub-state">' + pill('live') + '<span>' + esc(X.liveNow(n, sd.appsDone, apps.length)) + '</span></div>'
       : (sd.st === 'upcoming' ? '<div class="sub-state muted">' + esc(X.upcoming) + '</div>' : '');
@@ -148,7 +162,7 @@
 
     var cta = '<a class="cta-card" href="' + lk('standings', 'qual/' + G + '/AA') + '"><div><b>' + esc(X.rankCta) + '</b><small>' + esc(X.rankCtaSub) + '</small></div><span>→</span></a>';
     return backToDay(s.date) + detailHead(G, T('qualifications') + ' · ' + X.subRange(nums[0], nums[nums.length - 1]), s.date, s.start, s.end, H.status(s, NOW)) +
-      chips + state + table + cta + '<p class="muted small">' + esc(X.dataNote) + '</p>';
+      chips + subNtc + state + table + cta + '<p class="muted small">' + esc(X.dataNote) + '</p>';
   }
 
   // ---------- 决赛详情 ----------
@@ -179,7 +193,10 @@
     var body;
     if (f.status === 'pending') body = '<div class="notice-box">' + esc(X.pending) + '</div>';
     else body = (f.status === 'upcoming' ? '<p class="sub-state muted">' + esc(X.upcoming) + '</p>' : '') + (ev === 'TF' ? Q.finalTeam(f) : (ev === 'AA' ? Q.finalAA(f) : Q.finalApp(f)));
-    return backToDay(date) + sib + detailHead(G, title, date, t1, t2, status) + podium + body + '<p class="muted small">' + esc(X.dataNote) + '</p>';
+    var fNtc = finalNotices(G, ev).map(function (x) {
+      return '<a class="ntc-line" href="' + P.href('notices.html#' + x.n.id) + '">' + L.icon('file', 'ico-sm') + '<span>' + esc(P.t(x.n.title)) + '</span><b>→</b></a>';
+    }).join('');
+    return backToDay(date) + sib + detailHead(G, title, date, t1, t2, status) + fNtc + podium + body + '<p class="muted small">' + esc(X.dataNote) + '</p>';
   }
 
   // ---------- 路由 ----------

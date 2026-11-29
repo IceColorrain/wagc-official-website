@@ -28,6 +28,7 @@
 | `assets/js/results-ui.js` | 赛程成绩、排名、赛事信息三页共用的文案与表格渲染 |
 | `assets/js/results-page.js` | 赛程成绩页（`results.html`）：按日期的场次卡片、分组成绩、决赛详情、运动员页 |
 | `assets/js/standings-page.js` | 排名页（`standings.html`）：资格赛排名、LA28 奥运资格、奖牌榜 |
+| `assets/js/notices-page.js` | 公告页（`notices.html`）：列表与详情 |
 | `assets/js/competition-page.js` | 赛事信息页（`competition.html`）：赛制、参赛名单、官方文件 |
 | `assets/js/news-page.js` | 新闻栏目（`news.html`）：分类列表与详情页 |
 | `assets/js/layout.js` | 页头、页脚、控制面板、来源与配置标注 |
@@ -57,8 +58,17 @@
 
 LA28 名额按 World Gymnastics 2026-01-31 版资格体系：团体、个人、全能名额依据资格赛排名，单项名额依据单项决赛；已在 2026 鹿特丹获得资格的三队单独列出。场次中的成绩会随演示时间推进；模拟数据不代表真实运动员。
 
-公告是一个统一栏目，每条带来源标签（World Gymnastics / 组委会）并可按类别筛选；竞赛规程、参赛名单、成绩册等正式文件放在「赛程成绩 > 官方文件」。
-
 ## 新闻
 
 `news.html` 用 hash 路由：`#cat/{news|feature|interview}` 按资讯 / 花絮 / 专访筛选，`#{新闻 id}`（如 `#w8`）打开详情。只显示发布日期不晚于演示时间的新闻。详情页的相关链接指向场次、决赛成绩、公告和观赛页面；冠军链接由成绩引擎生成，决出后才显示。媒体供稿的新闻会附上声明，说明成绩和赛程变更以 World Gymnastics 为准。新闻与公告分开，列表页提供跳转到公告栏目的入口。
+
+## 公告
+
+`notices.html` 是统一的公告栏目，只显示发布时间不晚于演示时间的公告。竞赛规程、参赛名单、成绩册等正式文件放在「赛程成绩 > 官方文件」。
+
+| 路由 | 内容 |
+|---|---|
+| `#list[/{类别\|all}[/{WG\|LOC\|all}]]` | 列表：生效中的公告置顶；按类别（竞赛 / 票务 / 交通 / 安检 / 场馆 / 综合）和发布方（World Gymnastics / 组委会）筛选；标注紧急、重要、已更新 |
+| `#{公告id}` | 详情：关键信息表在前，正文简短；列出受影响的场次和相关页面；World Gymnastics 公告的中文版注明以英文原文为准 |
+
+公告数据在 `assets/js/data/content.js` 的 `NOTICES`。`from`/`to` 是生效时间段，决定是否置顶（"生效中"标签暂不显示）；`updated`/`updateNote` 记录更新；`affects` 声明受影响的场次或决赛，赛程成绩页会在对应卡片、分组和决赛详情上反向显示标签（如"赛程已调整"），点击回到公告。紧急通知条（`ALERTS`）的"查看详情"链接到对应公告。
