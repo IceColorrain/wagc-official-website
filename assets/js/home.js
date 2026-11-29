@@ -207,10 +207,10 @@
     var list = window.NEWS.filter(function (n) { return n.date <= today; }).reverse().slice(0, 4);
     if (!list.length) return '';
     var f = list[0];
-    var featured = '<a class="news-feat" href="' + P.href('news.html') + '"><div class="nf-img" style="background-image:url(' + img(f.img) + ')"></div>' +
+    var featured = '<a class="news-feat" href="' + P.href('news.html#' + f.id) + '"><div class="nf-img" style="background-image:url(' + img(f.img) + ')"></div>' +
       '<div class="nf-body"><span class="cat">' + esc(U.newsCat[f.cat]) + '</span><h3>' + esc(P.t(f.title)) + '</h3><time>' + L.fmtDate(f.date) + '</time></div></a>';
     var side = list.slice(1).map(function (n) {
-      return '<a class="news-item" href="' + P.href('news.html') + '"><div class="ni-img" style="background-image:url(' + img(n.img) + ')"></div>' +
+      return '<a class="news-item" href="' + P.href('news.html#' + n.id) + '"><div class="ni-img" style="background-image:url(' + img(n.img) + ')"></div>' +
         '<div class="ni-body"><span class="cat">' + esc(U.newsCat[n.cat]) + '</span><h3>' + esc(P.t(n.title)) + '</h3><time>' + L.fmtDate(n.date) + '</time></div></a>';
     }).join('');
     return band('band-white', head(U.nav.news, { note: 'ops', noteExtra: '推荐位', more: 'news.html' }) + '<div class="news-layout">' + featured + '<div class="news-side">' + side + '</div></div>');

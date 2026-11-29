@@ -78,6 +78,20 @@ window.I18N = {
     mediaDesc: '媒体注册、新闻通稿、发布会安排与成绩册下载',
     footerCols: { event: '赛事', visit: '观赛', more: '更多' },
     docs: '官方文件',
+    newsPage: {
+      intro: '赛事资讯、花絮与专访',
+      noticeHint: '竞赛公告、票务与交通安检通知请看',
+      count: function (n) { return '共 ' + n + ' 篇'; },
+      empty: '该分类暂无内容',
+      back: '返回新闻列表',
+      related: '相关链接',
+      moreNews: '更多新闻',
+      publisher: '发布方：',
+      mediaNote: '本文由媒体或各国协会供稿，不代表组委会观点；成绩与赛程变更以 World Gymnastics 正式发布为准。',
+      notFound: '这篇新闻不存在或尚未发布',
+      champion: '冠军',
+      relKind: { session: '场次', final: '成绩', champ: '运动员', notice: '公告', page: '观赛' }
+    },
     stub: '页面内容建设中'
   },
   en: {
@@ -158,6 +172,20 @@ window.I18N = {
     mediaDesc: 'Accreditation, press releases, press conferences and the Results Book',
     footerCols: { event: 'Competition', visit: 'Visit', more: 'More' },
     docs: 'Official documents',
+    newsPage: {
+      intro: 'News, features and interviews',
+      noticeHint: 'For competition, ticketing, transport and security notices, see',
+      count: function (n) { return n + (n === 1 ? ' story' : ' stories'); },
+      empty: 'No stories in this category yet',
+      back: 'Back to News',
+      related: 'Related',
+      moreNews: 'More news',
+      publisher: 'Published by ',
+      mediaNote: 'Contributed by media or a national federation; views are not those of the LOC. World Gymnastics official publications prevail for results and schedule changes.',
+      notFound: 'This story does not exist or has not been published yet',
+      champion: 'Champion',
+      relKind: { session: 'Session', final: 'Results', champ: 'Gymnast', notice: 'Notice', page: 'Visit' }
+    },
     stub: 'Content coming soon'
   }
 };
