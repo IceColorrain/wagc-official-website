@@ -93,6 +93,7 @@ window.I18N = {
       champion: '冠军',
       relKind: { session: '场次', final: '成绩', champ: '运动员', notice: '公告', page: '观赛' }
     },
+    details: '查看详情',
     stub: '页面内容建设中'
   },
   en: {
@@ -188,6 +189,7 @@ window.I18N = {
       champion: 'Champion',
       relKind: { session: 'Session', final: 'Results', champ: 'Gymnast', notice: 'Notice', page: 'Visit' }
     },
+    details: 'Details',
     stub: 'Content coming soon'
   }
 };

@@ -71,7 +71,8 @@
       var alert = '';
       if (st.alert && window.ALERTS[st.phase]) {
         var a = window.ALERTS[st.phase];
-        alert = '<div class="alert-bar"><div class="wrap"><span class="alert-dot"></span>' + LAYOUT.src(a.src) + '<span>' + esc(P.t(a.text)) + '</span>' + LAYOUT.note('ops', '紧急通知条') + '</div></div>';
+        var more = a.notice ? '<a class="alert-more" href="' + P.href('notices.html#' + a.notice) + '">' + esc(U.details) + ' →</a>' : '';
+        alert = '<div class="alert-bar"><div class="wrap"><span class="alert-dot"></span>' + LAYOUT.src(a.src) + '<span>' + esc(P.t(a.text)) + '</span>' + more + LAYOUT.note('ops', '紧急通知条') + '</div></div>';
       }
       return '<div class="top">' + alert +
         '<header class="site-header"><div class="wrap header-inner">' +

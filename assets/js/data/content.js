@@ -4,22 +4,79 @@
  * src: WG = World Gymnastics（竞赛信息权威源）；LOC = 组委会；MEDIA = 媒体/各国协会。
  */
 // 公告：与新闻分开的单一栏目；src 标注发布来源，cat 用于类别筛选。
-// 竞赛规程、参赛名单、成绩册等正式文件另放在「赛事 > 官方文件」。
+// 字段：level 重要程度；time 发布时间；from/to 生效时间段（用于"生效中"和置顶）；updated 最近更新；
+// facts 关键信息（详情页顶部）；body 正文段落；links 相关页面；affects 受影响的场次（赛程成绩页反向显示标签）。
+// 竞赛规程、参赛名单、成绩册等正式文件另放在「赛程成绩 > 官方文件」。
 window.NOTICES = [
-  { id: 'n0', src: 'LOC', cat: 'general', level: 'normal', date: '2027-02-10', title: { zh: '第55届世界体操锦标赛官方网站及社交媒体账号上线', en: 'Official website and social media channels launched' } },
-  { id: 'n1b', src: 'WG', cat: 'competition', level: 'normal', date: '2027-04-30', title: { zh: '参赛资格路径及报名截止时间说明', en: 'Qualification pathway and entry deadlines' } },
-  { id: 'n1', src: 'WG', cat: 'competition', level: 'normal', date: '2027-03-15', title: { zh: '第55届世界体操锦标赛竞赛规程（Directives）发布', en: 'Directives for the 55th Artistic Gymnastics World Championships published' } },
-  { id: 'n2', src: 'LOC', cat: 'ticketing', level: 'important', date: '2027-05-20', title: { zh: '购票指引：本届门票统一在官方购票 App 实名销售', en: 'Ticketing: all tickets are sold via the official ticketing app' } },
-  { id: 'n3', src: 'WG', cat: 'competition', level: 'normal', date: '2027-08-30', title: { zh: '参赛名单（Entry List）公布', en: 'Entry List published' } },
-  { id: 'n4', src: 'LOC', cat: 'transport', level: 'normal', date: '2027-09-08', title: { zh: '东安湖体育公园观赛交通与停车指引', en: "Getting to Dong'an Lake Sports Park: transport & parking" } },
-  { id: 'n5', src: 'LOC', cat: 'security', level: 'important', date: '2027-09-10', title: { zh: '场馆安检须知及禁带物品清单', en: 'Venue security & prohibited items' } },
-  { id: 'n6', src: 'WG', cat: 'competition', level: 'normal', date: '2027-09-27', title: { zh: '资格赛分组抽签结果及出场顺序', en: 'Qualifications subdivisions draw & order of competition' } },
-  { id: 'n7', src: 'LOC', cat: 'transport', level: 'important', date: '2027-09-30', title: { zh: '国庆假期期间场馆周边交通管制安排', en: 'Traffic control around the venue during the National Day holiday' } },
-  { id: 'n8', src: 'WG', cat: 'competition', level: 'important', date: '2027-10-02', title: { zh: '赛程调整：女子资格赛第 9 组开赛时间调整为 18:00', en: "Schedule change: WAG Qualifications Subdivision 9 now starts at 18:00" }, affects: 'schedule' },
-  { id: 'n9', src: 'WG', cat: 'competition', level: 'normal', date: '2027-10-04', title: { zh: '男子团体决赛替补变更', en: "MAG Team Final: reserve change" } },
-  { id: 'n10', src: 'LOC', cat: 'venue', level: 'normal', date: '2027-10-06', title: { zh: '单项决赛日观众入场时间提前 30 分钟', en: 'Apparatus Finals: doors open 30 minutes earlier' } },
-  { id: 'n11', src: 'WG', cat: 'competition', level: 'normal', date: '2027-10-09', title: { zh: '全部比赛正式成绩册（Results Book）发布', en: 'Official Results Book published' } },
-  { id: 'n12', src: 'LOC', cat: 'venue', level: 'normal', date: '2027-10-10', title: { zh: '观众失物招领领取说明', en: 'Lost & found collection' } }
+  { id: 'n0', src: 'LOC', cat: 'general', level: 'normal', date: '2027-02-10', time: '10:00',
+    title: { zh: '第55届世界体操锦标赛官方网站及社交媒体账号上线', en: 'Official website and social media channels launched' },
+    body: [{ zh: '本届世锦赛官方网站即日起上线，提供中英文两个版本。赛事新闻、公告、赛程成绩与观赛信息均以官网发布为准。', en: 'The official website is now live in Chinese and English. News, notices, schedule, results and visitor information published here are authoritative.' }],
+    links: [{ label: { zh: '新闻', en: 'News' }, href: 'news.html' }] },
+  { id: 'n1', src: 'WG', cat: 'competition', level: 'normal', date: '2027-03-15', time: '16:00',
+    title: { zh: '第55届世界体操锦标赛竞赛规程（Directives）发布', en: 'Directives for the 55th Artistic Gymnastics World Championships published' },
+    body: [{ zh: 'World Gymnastics 发布本届世锦赛竞赛规程，内容包括报名办法、赛制、器械、裁判及医疗安排。', en: 'World Gymnastics has published the Directives, covering entries, competition format, apparatus, judging and medical arrangements.' }],
+    links: [{ label: { zh: '官方文件', en: 'Official Documents' }, href: 'competition.html#docs' }, { label: { zh: '赛制', en: 'Competition Format' }, href: 'competition.html#format' }] },
+  { id: 'n1b', src: 'WG', cat: 'competition', level: 'normal', date: '2027-04-30', time: '16:00',
+    title: { zh: '参赛资格路径及报名截止时间说明', en: 'Qualification pathway and entry deadlines' },
+    facts: [[{ zh: '报名截止', en: 'Entry deadline' }, { zh: '以竞赛规程为准', en: 'As set out in the Directives' }], [{ zh: '报名方式', en: 'How to enter' }, { zh: '由各国家/地区协会统一报名', en: 'Through National Federations only' }]],
+    body: [{ zh: '本届世锦赛同时是 2028 年洛杉矶奥运会的资格赛事之一。各协会须在截止时间前完成团体及个人报名。', en: 'These Championships are a qualifying event for the LA28 Olympic Games. National Federations must submit team and individual entries before the deadline.' }],
+    links: [{ label: { zh: '赛制', en: 'Competition Format' }, href: 'competition.html#format' }, { label: { zh: 'LA28 奥运资格', en: 'LA28 Qualification' }, href: 'standings.html#oly/MAG' }] },
+  { id: 'n2', src: 'LOC', cat: 'ticketing', level: 'important', date: '2027-05-20', time: '10:00',
+    title: { zh: '购票指引：本届门票统一在官方购票 App 实名销售', en: 'Ticketing: all tickets are sold via the official ticketing app' },
+    facts: [[{ zh: '开售时间', en: 'On sale' }, { zh: '2027 年 7 月 1 日 10:00（北京时间）', en: '1 July 2027, 10:00 Beijing time' }], [{ zh: '购票渠道', en: 'Where to buy' }, { zh: '官方购票 App（官网不售票）', en: 'Official ticketing app only (no sales on this website)' }], [{ zh: '入场', en: 'Entry' }, { zh: '实名购票，入场时核验证件', en: 'Tickets are issued by name; ID is checked at entry' }]],
+    body: [{ zh: '请勿通过非官方渠道购票。境外观众的购票方式将另行公告。', en: 'Do not buy tickets from unofficial sellers. Arrangements for overseas visitors will be announced separately.' }],
+    links: [{ label: { zh: '购票指引', en: 'Ticket guide' }, href: 'visit.html#ticket' }] },
+  { id: 'n3', src: 'WG', cat: 'competition', level: 'normal', date: '2027-08-30', time: '18:00',
+    title: { zh: '参赛名单（Entry List）公布', en: 'Entry List published' },
+    body: [{ zh: '本届世锦赛参赛名单已公布，可在官网按协会或运动员查询。名单如有变动，以最新版本为准。', en: 'The Entry List is now available and can be searched by federation or gymnast. The latest version prevails.' }],
+    links: [{ label: { zh: '参赛名单', en: 'Entry List' }, href: 'competition.html#entries' }] },
+  { id: 'n4', src: 'LOC', cat: 'transport', level: 'normal', date: '2027-09-08', time: '10:00', updated: '2027-09-25',
+    updateNote: { zh: '新增比赛日地铁延时运营信息', en: 'Added extended metro hours on competition days' },
+    title: { zh: '东安湖体育公园观赛交通与停车指引', en: "Getting to Dong'an Lake Sports Park: transport & parking" },
+    facts: [[{ zh: '推荐方式', en: 'Recommended' }, { zh: '地铁 + 步行', en: 'Metro + walk' }], [{ zh: '停车', en: 'Parking' }, { zh: '场馆周边停车位有限，建议公共交通出行', en: 'Limited parking near the venue; public transport recommended' }]],
+    body: [{ zh: '比赛日场馆周边人流较大，请预留充足的出行和安检时间。', en: 'Expect crowds on competition days and allow extra time for travel and security.' }],
+    links: [{ label: { zh: '交通与停车', en: 'Transport & parking' }, href: 'visit.html#transport' }] },
+  { id: 'n5', src: 'LOC', cat: 'security', level: 'important', date: '2027-09-10', time: '10:00',
+    title: { zh: '场馆安检须知及禁带物品清单', en: 'Venue security & prohibited items' },
+    facts: [[{ zh: '开放入场', en: 'Doors open' }, { zh: '每场开赛前 60 分钟', en: '60 minutes before each session' }], [{ zh: '禁止携带', en: 'Not allowed' }, { zh: '易燃易爆物品、管制刀具、自拍杆、无人机', en: 'Flammables, knives, selfie sticks, drones' }]],
+    body: [{ zh: '比赛进行中请勿使用闪光灯拍照，以免影响运动员。', en: 'Flash photography is not allowed during competition as it can distract gymnasts.' }],
+    links: [{ label: { zh: '安检与禁带物品', en: 'Security & prohibited items' }, href: 'visit.html#security' }] },
+  { id: 'n6', src: 'WG', cat: 'competition', level: 'normal', date: '2027-09-27', time: '20:00',
+    title: { zh: '资格赛分组抽签结果及出场顺序', en: 'Qualifications subdivisions draw & order of competition' },
+    body: [{ zh: '男子资格赛共 8 个分组、女子资格赛共 10 个分组，各分组的时间和出场顺序已确定。', en: "MAG Qualifications has 8 subdivisions and WAG Qualifications 10. Times and order of competition are now confirmed." }],
+    links: [{ label: { zh: '10月1日赛程', en: 'Schedule, 1 Oct' }, href: 'results.html#day/2027-10-01' }, { label: { zh: '官方文件', en: 'Official Documents' }, href: 'competition.html#docs' }] },
+  { id: 'n7', src: 'LOC', cat: 'transport', level: 'important', date: '2027-09-30', time: '12:00', from: '2027-10-01T08:00', to: '2027-10-07T23:00',
+    title: { zh: '国庆假期期间场馆周边交通管制安排', en: 'Traffic control around the venue during the National Day holiday' },
+    facts: [[{ zh: '管制时间', en: 'When' }, { zh: '10月1日—7日，每日 08:00—23:00', en: '1–7 Oct, 08:00–23:00 daily' }], [{ zh: '管制范围', en: 'Where' }, { zh: '场馆周边道路，社会车辆限行', en: 'Roads around the venue; private vehicles restricted' }]],
+    body: [{ zh: '管制期间请乘坐地铁或接驳车前往场馆。', en: 'Please use the metro or shuttle buses during this period.' }],
+    links: [{ label: { zh: '交通与停车', en: 'Transport & parking' }, href: 'visit.html#transport' }] },
+  { id: 'n8', src: 'WG', cat: 'competition', level: 'important', date: '2027-10-02', time: '14:20',
+    title: { zh: '赛程调整：女子资格赛第 9 组开赛时间调整为 18:00', en: 'Schedule change: WAG Qualifications Subdivision 9 now starts at 18:00' },
+    facts: [[{ zh: '涉及场次', en: 'Session' }, { zh: '10月3日 女子资格赛第 9 组', en: 'WAG Qualifications, Subdivision 9, 3 Oct' }], [{ zh: '调整前', en: 'Before' }, { zh: '17:30', en: '17:30' }], [{ zh: '调整后', en: 'Now' }, { zh: '18:00', en: '18:00' }]],
+    body: [{ zh: '第 10 组开赛时间不变。已购票观众凭原门票入场，无需改签。', en: 'Subdivision 10 is unchanged. Existing tickets remain valid.' }],
+    affects: [{ session: 'q-wag-2', sub: 9, tag: { zh: '赛程已调整', en: 'Schedule changed' } }] },
+  { id: 'n13', src: 'LOC', cat: 'venue', level: 'urgent', date: '2027-10-03', time: '07:30', from: '2027-10-03T07:30', to: '2027-10-08T23:00',
+    title: { zh: '比赛期间北广场入口临时关闭，请由南广场入场', en: 'North Plaza entrance closed — please enter via the South Plaza' },
+    facts: [[{ zh: '时间', en: 'When' }, { zh: '10月3日—8日', en: '3–8 Oct' }], [{ zh: '入场口', en: 'Entrance' }, { zh: '南广场安检口', en: 'South Plaza security gate' }]],
+    body: [{ zh: '请按现场指引前往南广场，入场时间不变。', en: 'Follow the signs to the South Plaza. Doors open at the usual time.' }],
+    links: [{ label: { zh: '交通与停车', en: 'Transport & parking' }, href: 'visit.html#transport' }] },
+  { id: 'n9', src: 'WG', cat: 'competition', level: 'normal', date: '2027-10-04', time: '11:00',
+    title: { zh: '男子团体决赛替补变更', en: 'MAG Team Final: reserve change' },
+    body: [{ zh: 'ARA 队因伤病提出替换申请，经技术委员会批准，由替补队员替换一名决赛队员。出场名单已更新。', en: 'ARA requested a replacement due to injury. The Technical Committee approved the change and the start list has been updated.' }],
+    affects: [{ final: 'MAG-TF', tag: { zh: '名单变更', en: 'Line-up change' } }] },
+  { id: 'n10', src: 'LOC', cat: 'venue', level: 'normal', date: '2027-10-06', time: '18:00', from: '2027-10-07T00:00', to: '2027-10-08T23:00',
+    title: { zh: '单项决赛日观众入场时间提前 30 分钟', en: 'Apparatus Finals: doors open 30 minutes earlier' },
+    facts: [[{ zh: '日期', en: 'Dates' }, { zh: '10月7日、8日', en: '7 and 8 Oct' }], [{ zh: '开放入场', en: 'Doors open' }, { zh: '12:30（原 13:00）', en: '12:30 (was 13:00)' }]],
+    body: [{ zh: '单项决赛日观众较多，请提前到达。', en: 'Large crowds are expected — please arrive early.' }],
+    affects: [{ session: 'af-1', tag: { zh: '入场提前', en: 'Doors open earlier' } }, { session: 'af-2', tag: { zh: '入场提前', en: 'Doors open earlier' } }] },
+  { id: 'n11', src: 'WG', cat: 'competition', level: 'normal', date: '2027-10-09', time: '12:00',
+    title: { zh: '全部比赛正式成绩册（Results Book）发布', en: 'Official Results Book published' },
+    body: [{ zh: '全部 14 个项目的正式成绩已汇编为成绩册，可在官方文件中下载。', en: 'Official results for all 14 events are compiled in the Results Book, available under Official Documents.' }],
+    links: [{ label: { zh: '官方文件', en: 'Official Documents' }, href: 'competition.html#docs' }, { label: { zh: '奖牌榜', en: 'Medal Standings' }, href: 'standings.html#medals' }] },
+  { id: 'n12', src: 'LOC', cat: 'venue', level: 'normal', date: '2027-10-10', time: '10:00', from: '2027-10-10T09:00', to: '2027-10-20T17:00',
+    title: { zh: '观众失物招领领取说明', en: 'Lost & found collection' },
+    facts: [[{ zh: '领取截止', en: 'Until' }, { zh: '10月20日 17:00', en: '20 Oct, 17:00' }], [{ zh: '领取方式', en: 'How' }, { zh: '凭有效证件到组委会服务台领取', en: 'Collect at the LOC service desk with photo ID' }]],
+    body: [{ zh: '逾期未领取的物品将按规定处理。', en: 'Unclaimed items will be handled according to regulations.' }] }
 ];
 
 // 新闻：资讯 / 花絮 / 专访，与公告物理隔离。正文中英文分别编辑（运营可配）。
@@ -154,9 +211,9 @@ window.NEWS = [
     rel: [{ k: 'champ', G: 'MAG', ev: 'AA' }, { k: 'champ', G: 'WAG', ev: 'AA' }, { k: 'final', G: 'MAG', ev: 'TF' }, { k: 'final', G: 'WAG', ev: 'TF' }, { k: 'notice', id: 'n11' }] }
 ];
 
-// 紧急通知条：运营可配，按阶段给一条示例
+// 紧急通知条：运营可配，按阶段给一条示例；notice 指向对应公告详情
 window.ALERTS = {
-  pre: { src: 'LOC', text: { zh: '官方购票 App 将于 2027 年 7 月 1 日 10:00 开放实名购票', en: 'Ticket sales open on 1 July 2027, 10:00 CST in the official app' } },
-  during: { src: 'LOC', text: { zh: '今日北广场入口临时调整，请由南广场安检口入场', en: 'Today the North Plaza entrance is closed; please enter via the South Plaza security gate' } },
-  post: { src: 'LOC', text: { zh: '失物招领将于 10 月 20 日截止领取', en: 'Lost & found closes on 20 October' } }
+  pre: { src: 'LOC', notice: 'n2', text: { zh: '官方购票 App 将于 2027 年 7 月 1 日 10:00 开放实名购票', en: 'Ticket sales open on 1 July 2027, 10:00 CST in the official app' } },
+  during: { src: 'LOC', notice: 'n13', text: { zh: '比赛期间北广场入口临时关闭，请由南广场安检口入场', en: 'The North Plaza entrance is closed during the competition; please enter via the South Plaza security gate' } },
+  post: { src: 'LOC', notice: 'n12', text: { zh: '失物招领将于 10 月 20 日截止领取', en: 'Lost & found closes on 20 October' } }
 };
