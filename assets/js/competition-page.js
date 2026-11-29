@@ -1,5 +1,5 @@
 /*
- * 赛事信息页（competition.html）：挂在导航「赛程成绩」下拉菜单下的赛制、参赛名单、官方文件。
+ * 赛事信息页（competition.html）：导航「赛程成绩」下拉菜单中的一项，页面内用子 Tab 承载赛制、参赛名单、官方文件。
  * 路由：#format、#entries[/{MAG|WAG}]、#docs。
  */
 (function () {

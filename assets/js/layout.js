@@ -31,8 +31,8 @@
   };
 
   var PAGES = { home: 'index.html', news: 'news.html', notices: 'notices.html', results: 'results.html', standings: 'standings.html', visit: 'visit.html', media: 'media.html' };
-  // 导航下拉：赛制、参赛名单、官方文件挂在「赛程成绩」下
-  var SUBMENU = { results: [['results', 'results.html'], ['format', 'competition.html#format'], ['entries', 'competition.html#entries'], ['docs', 'competition.html#docs']] };
+  // 导航下拉：赛事信息（内含赛制、参赛名单、官方文件三个子 Tab）挂在「赛程成绩」下
+  var SUBMENU = { results: [['results', 'results.html'], ['competition', 'competition.html']] };
 
   window.LAYOUT = {
     esc: esc,
