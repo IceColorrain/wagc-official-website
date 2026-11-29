@@ -47,14 +47,14 @@
     return zhLang ? T(G) + round : T(G) + ' – ' + round;
   }
 
-  // 相关链接只用两套成绩页都支持的路由：#overview/{日期}、#final/{G}/{TF|AA}、#athlete/{id}
+  // 相关链接对应赛程成绩页路由：资格赛 #session/{场次id}，其他场次 #day/{日期}，决赛 #final/{G}/{TF|AA}，运动员 #athlete/{id}
   function relItem(r) {
     var kind = r.k, label, href, extra = '';
     if (r.k === 'session') {
       var s = byId(window.SCHEDULE, r.id);
       label = L.roundName(s);
       extra = L.fmtDate(s.date) + ' ' + s.start;
-      href = P.href('results.html#overview/' + s.date);
+      href = P.href('results.html#' + (s.round === 'qualifications' ? 'session/' + s.id : 'day/' + s.date));
     } else if (r.k === 'final' || r.k === 'champ') {
       var f = R.final(r.G, r.ev);
       var decided = f.status === 'unofficial' || f.status === 'official';
