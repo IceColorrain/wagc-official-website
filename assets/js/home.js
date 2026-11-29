@@ -58,7 +58,7 @@
       inner = '<p class="eyebrow">' + esc(U.siteSub) + '</p><h1>' + esc(U.siteName) + '</h1><p class="lead">' + esc(U.venue) + '</p>' +
         '<div class="hero-row"><div class="countdown"><span class="cd-num">' + days + '</span><span class="cd-meta"><b>' + U.days + '</b><small>' + U.countdown + '</small></span></div>' +
         '<div class="hero-ctas"><a class="btn btn-primary" href="' + P.href('visit.html#ticket') + '">' + U.ticketCta + '</a>' +
-        '<a class="btn btn-ghost" href="' + P.href('schedule.html') + '">' + U.scheduleCta + '</a></div></div>' +
+        '<a class="btn btn-ghost" href="' + P.href('results.html') + '">' + U.scheduleCta + '</a></div></div>' +
         '<p class="hero-note">' + esc(U.ticketNote) + '</p>';
       return heroWrap(bg, inner, L.note('ops', '首屏图文与按钮'));
     }
@@ -76,7 +76,7 @@
         '<h1>' + esc(L.roundName(live)) + '</h1><p class="lead lead-strong">' + (cur ? esc(subLabel(cur)) : '') + '</p>' +
         (isWagQ ? '<div class="progress"><div class="bar" style="width:' + st.wagDone * 10 + '%"></div></div><p class="lead">' + esc(U.remaining(st.wagDone, 10)) + '</p>' : '') +
         '<div class="hero-ctas"><a class="btn btn-primary" href="' + P.href('results.html') + '">' + T('liveScoring') + '</a>' +
-        '<a class="btn btn-ghost" href="' + P.href('schedule.html') + '">' + U.scheduleCta + '</a></div>' +
+        '<a class="btn btn-ghost" href="' + P.href('results.html') + '">' + U.scheduleCta + '</a></div>' +
         '<p class="hero-note">' + esc(U.footer.broadcast) + '</p>';
       return heroWrap('hero-during', inner, L.note('data', '读取当前场次'));
     }
@@ -99,10 +99,10 @@
   // 首屏下方的快捷入口，随阶段切换
   M.tiles = function () {
     var sets = {
-      'pre-far': [['ticket', 'ticket', 'visit.html#ticket'], ['schedule', 'calendar', 'schedule.html'], ['visit', 'pin', 'visit.html'], ['results', 'chart', null]],
-      'pre-near': [['ticket', 'ticket', 'visit.html#ticket'], ['schedule', 'calendar', 'schedule.html'], ['entries', 'users', 'schedule.html#entries'], ['transport', 'nav', 'visit.html#transport'], ['results', 'chart', null]],
-      'during': [['live', 'play', 'results.html'], ['schedule', 'calendar', 'schedule.html'], ['medals', 'award', 'results.html#medals'], ['transport', 'nav', 'visit.html#transport'], ['ticket', 'ticket', 'visit.html#ticket']],
-      'post': [['archive', 'chart', 'results.html'], ['medals', 'award', 'results.html#medals'], ['book', 'file', '#'], ['recap', 'camera', '#']]
+      'pre-far': [['ticket', 'ticket', 'visit.html#ticket'], ['schedule', 'calendar', 'results.html'], ['visit', 'pin', 'visit.html'], ['results', 'chart', null]],
+      'pre-near': [['ticket', 'ticket', 'visit.html#ticket'], ['schedule', 'calendar', 'results.html'], ['entries', 'users', 'competition.html#entries'], ['transport', 'nav', 'visit.html#transport'], ['results', 'chart', null]],
+      'during': [['live', 'play', 'results.html'], ['standings', 'chart', 'standings.html'], ['medals', 'award', 'standings.html#medals'], ['transport', 'nav', 'visit.html#transport'], ['ticket', 'ticket', 'visit.html#ticket']],
+      'post': [['archive', 'chart', 'results.html'], ['medals', 'award', 'standings.html#medals'], ['book', 'file', '#'], ['recap', 'camera', '#']]
     };
     var key = st.phase === 'pre' ? 'pre-' + st.sub : st.phase;
     var list = sets[key].slice();
@@ -145,7 +145,7 @@
         '<a class="btn btn-dark btn-block" href="' + P.href('results.html') + '#final/' + latest.G + '/' + fk + '">' + U.resultsCta + '</a></div>';
     } else {
       var allDone = qW.complete;
-      var base = P.href('results.html') + '#qual/WAG/';
+      var base = P.href('standings.html') + '#qual/WAG/';
       var tabs = ['AA', 'VT', 'UB', 'BB', 'FX'].map(function (k) { return '<a href="' + base + k + '" class="' + (k === 'AA' ? 'on' : '') + '">' + esc(T(k)) + '</a>'; }).join('') +
         '<a href="' + base + 'OLY">' + esc(U.olyTitle) + '</a>';
       var board = qW.aa.slice(0, 8);
@@ -181,7 +181,7 @@
           return '<tr><td class="num">' + (i + 1) + '</td><td>' + fed(r[0]) + '</td><td class="num">' + r[1] + '</td><td class="num">' + r[2] + '</td><td class="num">' + r[3] + '</td><td class="num"><b>' + (r[1] + r[2] + r[3]) + '</b></td></tr>';
         }).join('') + '</tbody></table>';
     }
-    var left = '<div class="panel">' + head(T('medalStandings'), { note: 'data', more: 'results.html#medals' }) + medals + '<p class="small muted">' + esc(U.dataSource) + '</p></div>';
+    var left = '<div class="panel">' + head(T('medalStandings'), { note: 'data', more: 'standings.html#medals' }) + medals + '<p class="small muted">' + esc(U.dataSource) + '</p></div>';
     return band('band-light', '<div class="split-2">' + left + olyCard() + '</div>');
   };
 
@@ -199,7 +199,7 @@
           return '<div class="quota"><span>' + esc(c[0]) + '<small>' + esc(c[1]) + '</small></span><strong>' + c[2] + '</strong>' + tag + '</div>';
         }).join('') + '</div>';
     }
-    return '<div class="panel panel-oly"><div class="oly-badge">LA28</div>' + head(U.olyTitle, { note: st.phase === 'pre' ? 'fixed' : 'data', more: 'results.html#qual/WAG/OLY' }) + body +
+    return '<div class="panel panel-oly"><div class="oly-badge">LA28</div>' + head(U.olyTitle, { note: st.phase === 'pre' ? 'fixed' : 'data', more: 'standings.html#oly/WAG' }) + body +
       '<p class="small dim">' + esc(U.olySource) + '</p></div>';
   }
 
